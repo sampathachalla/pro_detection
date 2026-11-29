@@ -47,5 +47,5 @@ COPY --chown=app:app api ./api
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "uvicorn api.src.server.app:create_app --factory --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "exec uvicorn api.src.server.app:create_app --factory --host 0.0.0.0 --port ${PORT:-8000}"]
 
