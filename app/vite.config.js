@@ -6,7 +6,7 @@ import { defineConfig } from 'vite'
 const apiTarget =
   process.env.VITE_API_BASE_URL ||
   process.env.API_PROXY_TARGET ||
-  (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:8000')
+  (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:8400')
 
 // https://vite.dev/config/
 export default defineConfig({

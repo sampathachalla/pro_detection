@@ -4,7 +4,7 @@ services:
     # At deploy time, replace mutable tag with immutable @sha256: digest
     image: handwriting-web:latest
     ports:
-      - "5173:80"
+      - "${WEB_HOST_PORT:-5173}:80"   # registry port 8401 via .env; default kept for the live deployment
     depends_on:
       handwriting-ocr:
         condition: service_healthy
@@ -16,7 +16,7 @@ services:
     # At deploy time, replace mutable tag with immutable @sha256: digest
     image: handwriting-ocr:cpu
     ports:
-      - "127.0.0.1:8000:8000"   # localhost only; the web app reaches it through the Vite proxy
+      - "127.0.0.1:${OCR_HOST_PORT:-8000}:8000"   # registry port 8400 via .env; localhost only; the web app reaches it through the Vite proxy
     cpus: 1.0
     env_file:
       - path: api/.env
