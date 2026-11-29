@@ -18,10 +18,7 @@ WORKDIR /app
 
 COPY requirements.txt .
 
-RUN pip install --no-cache-dir \
-        --index-url https://www.paddlepaddle.org.cn/packages/stable/cpu/ \
-        --extra-index-url https://pypi.org/simple \
-        "paddlepaddle==3.2.0" \
+RUN pip install --no-cache-dir "paddlepaddle==3.2.0" \
     && pip install --no-cache-dir "paddleocr==3.7.0" \
     && pip uninstall -y opencv-contrib-python \
     && pip install --no-cache-dir "opencv-python-headless==5.0.0.93" \
