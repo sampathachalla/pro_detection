@@ -1,0 +1,20 @@
+version: 1
+
+project:
+  name: prodetection
+
+services:
+  - name: web
+    tunnel:
+      enabled: true
+      hostnameMode: persistent
+      localHost: 127.0.0.1
+      localPort: 8401
+      protocol: http
+  - name: handwriting-ocr
+    tunnel:
+      enabled: true
+      hostnameMode: persistent
+      localHost: 127.0.0.1
+      localPort: 8400
+      protocol: http
