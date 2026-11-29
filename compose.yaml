@@ -1,6 +1,7 @@
 services:
   web:
     build: ./app
+    # At deploy time, replace mutable tag with immutable @sha256: digest
     image: handwriting-web:latest
     ports:
       - "5173:80"
@@ -12,6 +13,7 @@ services:
   handwriting-ocr:
     platform: linux/amd64
     build: .
+    # At deploy time, replace mutable tag with immutable @sha256: digest
     image: handwriting-ocr:cpu
     ports:
       - "127.0.0.1:8000:8000"   # localhost only; the web app reaches it through the Vite proxy
