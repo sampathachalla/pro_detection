@@ -1,0 +1,15 @@
+name: Deploy via InfraBridge
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # short-lived identity for the InfraBridge controller
+  packages: write   # push this repository's images to ghcr
+
+jobs:
+  deploy:
+    uses: sampathachalla/DevBridge/.github/workflows/deploy-project.yml@feature/universal_deployment
